@@ -1,7 +1,7 @@
 ############################
 # Stage 1: LookingGlass source
 ############################
-FROM --platform=$BUILDPLATFORM nginx:1.31.10@sha256:a786635fd3c7b9a57ea089ab1c0713e510f3b548b65fe699ce3d59e4a926b37e AS lookingglass-source
+FROM --platform=$BUILDPLATFORM nginx:1.31.11@sha256:b7045cf4e8f06ed868be035be6769cf74868104a44c0f137edb65385c9ebbae1 AS lookingglass-source
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git \
@@ -13,7 +13,7 @@ RUN git clone --depth 1 --branch "$(cat /tmp/lookingglass.version)" https://gith
 ############################
 # Stage 2: Nginx web image
 ############################
-FROM nginx:1.31.10@sha256:a786635fd3c7b9a57ea089ab1c0713e510f3b548b65fe699ce3d59e4a926b37e AS web
+FROM nginx:1.31.11@sha256:b7045cf4e8f06ed868be035be6769cf74868104a44c0f137edb65385c9ebbae1 AS web
 
 LABEL maintainer="Daniel Wydler" \
       org.opencontainers.image.authors="Daniel Wydler" \
